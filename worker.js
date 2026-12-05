@@ -49,6 +49,7 @@ function decodePacket(packet){
     for(let i = 0; i < packetObjects[i]; i++){
         let object = packetObjects[i];
         if(object.constructor === List){
+            let packet = object.___p_data;
             object.contents = [];
             for(let j = 0; j < packet.data.length; j++){
                 let data = packetObjects[packet.data[j]];
@@ -62,7 +63,7 @@ self.onmessage = e=>{
     let data = e.data[0];
     switch(data.type){
         case 'load':
-            ide.loadProjectXML();
+            ide.loadProjectXML(data.payload);
             break;
         case 'jsLoad':
             importScripts(data.name);
