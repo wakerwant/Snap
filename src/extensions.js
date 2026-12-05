@@ -237,6 +237,43 @@ var SnapExtensions = {
 // Primitives
 
 // meta utils (snap_):
+function broadcastPackage(data){
+            let packetArray = [];
+            let objectArray = [data];
+            let done = false;
+            while(!done){
+                done = true;
+                for(let i = 0; i < objectArray.length; i++){
+                    let object = objectArray[i];
+                    if(object instanceof List)
+                    for(let v of object.itemsArray()){
+                        let idx = objectArray.indexOf(v);
+                        if(idx === -1){
+                            done=false;
+                            objectArray.push(v);
+                        }
+                    }
+                }
+            }
+            for(let i = 0; i < objectArray.length; i++){
+                let object = objectArray[i];
+                packetArray.push(
+                    object instanceof List
+                        ? (object?.transmit?.()??{
+                                species:'list',
+                                data:object.itemsArray().map(v=>objectArray.indexOf(v))
+                            })
+                        : object
+                )
+            }
+    return packetArray;
+}
+SnapExtensions.primitives.set(
+    'thread_broadcast(message,data?)',
+    function(name,data=''){
+        self.postMessage({type:'broadcast',message:name,payload:broadcastPackage(data)});
+    }
+)
 
 SnapExtensions.primitives.set(
     'snap_yield',
