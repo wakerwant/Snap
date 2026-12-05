@@ -2433,13 +2433,9 @@ SnapExtensions.primitives.set(
             if (Process.prototype.enableJS || SnapExtensions.urls.some(
                 any => url.indexOf(any) === 0)
             ) {
-                scriptElement = document.createElement('script');
-                scriptElement.onload = () => {
-                    SnapExtensions.scripts.push(url);
-                    proc.context.accumulator.done = true;
-                };
-                document.head.appendChild(scriptElement);
-                scriptElement.src = url;
+                importScripts(url);
+                SnapExtensions.scripts.push(url);
+                proc.context.accumulator.done = true;
             } else {
                 throw new Error(
                     'unlisted extension url:\n"' + url + '"\n' +
