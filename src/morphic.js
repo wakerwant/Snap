@@ -1565,9 +1565,7 @@ function newCanvas(extentPoint, nonRetina, recycleMe) {
         canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
         return canvas;
     } else {
-        canvas = document.createElement('canvas');
-        canvas.width = ext.x;
-        canvas.height = ext.y;
+        canvas = new OffscreenCanvas(ext.x,ext.y);
     }
     if (nonRetina && canvas.isRetinaEnabled) {
         canvas.isRetinaEnabled = false;
