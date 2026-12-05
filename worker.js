@@ -72,7 +72,7 @@ self.onmessage = e=>{
             new Process(null,ide.stage,()=>{},false).doBroadcast(data.message,new List([
                 ['all'],
                 decodePacket(data.payload)
-            ]);
+            ]));
             break;
     }
 }
