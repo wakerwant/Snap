@@ -26,3 +26,12 @@ importScripts(
     "src/santa.js"
 );
 
+
+world = new WorldMorph(new OffscreenCanvas(1000,1000));
+new IDE_Morph().openIn(world);
+setInterval(()=>{
+    world.stepFrame();
+},0);
+self.onmessage = e=>{
+    
+}
