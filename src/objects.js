@@ -13761,7 +13761,7 @@ SpriteBubbleMorph.prototype.dataAsMorph = function (data) {
             return menu;
         };
 
-    } else if (data instanceof HTMLCanvasElement) {
+    } else if (data instanceof OffscreenCanvas) {
         img = data;
         contents = new Morph();
         contents.isCachingImage = true;
@@ -15478,7 +15478,7 @@ CellMorph.prototype.dataAsMorph = function (data) {
         contents.bounds.setWidth(img.width);
         contents.bounds.setHeight(img.height);
         contents.cachedImage = img;
-    } else if (data instanceof HTMLCanvasElement) {
+    } else if (data instanceof OffscreenCanvas) {
         img = data;
         contents = new Morph();
         contents.isCachingImage = true;
